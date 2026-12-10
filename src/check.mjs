@@ -205,7 +205,8 @@ export function runMirrors(config, spec) {
     const prefix = mirror.prefix ?? '';
     for (const [name, value] of Object.entries(parseProps(body))) {
       if (prefix && !name.startsWith(prefix)) continue;
-      const source = `--${name.slice(prefix.length)}`;
+      const remainder = name.slice(prefix.length);
+      const source = remainder.startsWith('--') ? remainder : `--${remainder}`;
       const expected = expectedTokens[source];
       if (!expected) issues.push(`${name} has no matching ${theme} token ${source}`);
       else if (value !== expected) issues.push(`${name} must equal ${source} (${expected}, found ${value})`);
