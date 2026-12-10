@@ -479,7 +479,7 @@
           "background": "--primary",
           "min": 3,
           "status": "known-gap",
-          "note": "白 on #16a34a は 3.30:1。小さいラベルは --accent + --on-accent (6.54:1) を使う。"
+          "note": "白 on #16a34a は 3.30:1。小さい文字のラベルには使わず、大きな文字か UI 部品に限る。"
         },
         {
           "theme": "light",
