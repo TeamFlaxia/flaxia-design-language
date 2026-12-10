@@ -1,0 +1,29 @@
+{
+  "name": "@flaxia/design-language",
+  "version": "1.0.0",
+  "description": "Flaxia's design language: the colour contract, tokens and the checker every Flaxia repo runs.",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "bin": {
+    "flaxia-design": "src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./check": "./src/check.mjs",
+    "./config": "./src/config.mjs",
+    "./design-language.json": "./design-language.json"
+  },
+  "files": [
+    "src",
+    "design-language.json",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "prepublishOnly": "node -e \"console.error('npm publishing is disabled; distribute the tarball via a GitHub Release'); process.exit(1)\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

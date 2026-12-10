@@ -1,0 +1,658 @@
+{
+  "id": "flaxia-design-language",
+  "name": "Flaxia Design Language",
+  "version": "1.0.0",
+  "status": "canonical",
+  "updated": "2026-12-10",
+  "summary": "Flaxia の UI は「静かな工芸 (quiet craft)」を原則とする。ニュートラルなキャンバスに 1px の罫線、控えめな影、そして署名色としての緑。色は装飾ではなく意味を運ぶ。",
+  "principles": [
+    {
+      "id": "green-is-a-signal",
+      "title": "緑は合図",
+      "rule": "Flaxia グリーンはブランドの署名色。主アクション、選択中・アクティブ、フォーカス、成功にだけ使う。コンテンツ面の大きな塗りには使わない（淡い --bg-secondary の緑がかった白だけが例外）。"
+    },
+    {
+      "id": "blue-means-navigable",
+      "title": "青は行き先",
+      "rule": "リンクは青（--link）。緑が「行動・状態」、青が「移動・参照」を表す。リンクを緑にしない。"
+    },
+    {
+      "id": "red-means-reaction-or-danger",
+      "title": "赤は反応と破壊",
+      "rule": "コーラル（--coral）はいいね・ライブ・反応、危険赤（--danger）はエラーと破壊的操作。赤を装飾に使わない。"
+    },
+    {
+      "id": "tokens-not-literals",
+      "title": "色はトークン経由",
+      "rule": "コンポーネントに生の HEX / rgb() を書かない。var(--token) を使う。新しい色が必要なら design/design-language.json に意味を定義してから使う。"
+    },
+    {
+      "id": "flat-not-glossy",
+      "title": "フラットであれ",
+      "rule": "グラデーション、ガラス、グロー、ネオンのような光沢は使わない。塗りはフラット、区切りは 1px 罫線、階層は影と余白で作る。虹色グラデーションは投稿本文のコンテンツ装飾に限る。"
+    },
+    {
+      "id": "dark-is-redesigned",
+      "title": "ダークは反転ではない",
+      "rule": "ダークテーマは真っ黒なキャンバス (#000000) と明度を上げた色で再設計する。白の 10% で塗られた「薄い黒」ではなく、意味ごとに選び直す。"
+    },
+    {
+      "id": "jp-first",
+      "title": "日本語が第一級",
+      "rule": "日本語を第一級に扱う。本文は日本語対応のサンセリフ、等幅はコードとメタ情報にだけ使う。行間と文字詰め (palt) を日本語基準で調整する。"
+    },
+    {
+      "id": "aa-contrast",
+      "title": "AA コントラスト",
+      "rule": "本文 4.5:1、大きな文字と UI 部品 3:1 を下限とする。既知の例外は accessibility.contrast.requiredPairs の known-gap に明示し、悪化させない。"
+    }
+  ],
+  "color": {
+    "rules": [
+      "生の色リテラルは design/design-language.json に載っている値だけを新規に使える。",
+      "色空間は sRGB の HEX / rgba() のみ。hsl() / oklch() / lab() / color() は使わない。",
+      "意味が 2 つ以上ある色は、必ずセマンティックトークン (--bg-*, --text-*, --accent, ...) を経由する。",
+      "不透明度は alpha 付きの rgba() をトークン内で使い、コンポーネント側で color-mix しない。",
+      "新しい色相を足す前に、既存の green / neutral / coral / danger / warning / post-text のどれかで表せないか検討する。"
+    ],
+    "palette": {
+      "brand": {
+        "tint": "#f0fdf4",
+        "wash": "#dcfce7",
+        "bright": "#4ade80",
+        "accent": "#22c55e",
+        "primary": "#16a34a",
+        "deep": "#15803d",
+        "ink": "#052e16"
+      },
+      "neutral": {
+        "light": {
+          "canvas": "#ffffff",
+          "canvas-alt": "#f8fafc",
+          "sunken": "#f1f5f9",
+          "muted": "#f0f0f0",
+          "line": "#e2e8f0",
+          "line-strong": "#cbd5e1",
+          "ink": "#0f172a",
+          "ink-secondary": "#334155",
+          "ink-muted": "#64748b",
+          "ink-subtle": "#475569",
+          "ink-faint": "#94a3b8"
+        },
+        "dark": {
+          "canvas": "#000000",
+          "canvas-alt": "#0a0a0a",
+          "input": "#0d0d0d",
+          "elevated": "#141414",
+          "line": "#262626",
+          "line-strong": "#404040",
+          "ink": "#f5f5f5",
+          "ink-secondary": "#d4d4d4",
+          "ink-muted": "#a3a3a3"
+        },
+        "midnight": {
+          "canvas": "#181d28",
+          "surface": "#212736",
+          "raised": "#242c3d",
+          "sunken": "#1b212e",
+          "tertiary": "#2a3246",
+          "line": "#2e374d",
+          "line-strong": "#3d4966"
+        }
+      },
+      "link": {
+        "light": "#3b82f6",
+        "light-hover": "#2563eb",
+        "dark": "#60a5fa",
+        "dark-hover": "#93c5fd"
+      },
+      "reaction": {
+        "coral": "#f43f5e",
+        "coral-strong": "#e11d48",
+        "coral-dark": "#fb7185",
+        "coral-dark-strong": "#fda4af",
+        "on-coral-dark": "#881337"
+      },
+      "feedback": {
+        "danger": "#ef4444",
+        "danger-strong": "#dc2626",
+        "danger-dark": "#f87171",
+        "danger-dark-strong": "#fca5a5",
+        "warning": "#f59e0b",
+        "warning-dark": "#fbbf24"
+      },
+      "stage": {
+        "canvas": "#000000",
+        "canvas-soft": "#111111",
+        "ink": "#ffffff",
+        "chrome": "#0f172a",
+        "chrome-ink": "#f8fafc"
+      },
+      "post-text": {
+        "light": {
+          "red": "#b91c1c",
+          "orange": "#c2410c",
+          "yellow": "#a16207",
+          "green": "#15803d",
+          "blue": "#1d4ed8",
+          "purple": "#7e22ce",
+          "pink": "#be185d",
+          "gray": "#475569",
+          "mikan": "#b45309",
+          "kimwaipu": "#047857"
+        },
+        "dark": {
+          "red": "#f87171",
+          "orange": "#fb923c",
+          "yellow": "#facc15",
+          "green": "#4ade80",
+          "blue": "#60a5fa",
+          "purple": "#c084fc",
+          "pink": "#f472b6",
+          "gray": "#94a3b8",
+          "mikan": "#f59e0b",
+          "kimwaipu": "#6ee7b7"
+        },
+        "rainbow": {
+          "light": ["#dc2626", "#ea580c", "#ca8a04", "#16a34a", "#2563eb", "#7c3aed", "#db2777"],
+          "dark": ["#f87171", "#fb923c", "#facc15", "#4ade80", "#60a5fa", "#c084fc", "#f472b6"]
+        }
+      }
+    },
+    "roles": {
+      "canvas": "--bg-primary",
+      "surface": "--bg-secondary",
+      "surface-sunken": "--bg-tertiary",
+      "input": "--bg-input",
+      "hover": "--bg-hover",
+      "line": "--border",
+      "line-strong": "--border-strong",
+      "ink": "--text-primary",
+      "ink-secondary": "--text-secondary",
+      "ink-muted": "--text-muted",
+      "action": "--primary",
+      "action-hover": "--primary-hover",
+      "action-ink": "--primary-fg",
+      "signature": "--accent",
+      "signature-ink": "--on-accent",
+      "link": "--link",
+      "reaction": "--coral",
+      "danger": "--danger",
+      "warning": "--warning",
+      "focus": "--ring"
+    }
+  },
+  "tokens": {
+    "light": {
+      "--font-sans": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "--font-display": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "--font-mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace",
+      "--tracking-tight": "0",
+      "--tracking-wide": "0",
+      "--bg-primary": "#ffffff",
+      "--bg-secondary": "#f0fdf4",
+      "--bg-tertiary": "#f0f0f0",
+      "--bg-input": "#f1f5f9",
+      "--bg-elevated": "#ffffff",
+      "--bg-hover": "rgba(0, 0, 0, 0.04)",
+      "--bg-active": "rgba(0, 0, 0, 0.08)",
+      "--surface-glass": "#ffffff",
+      "--border": "#e2e8f0",
+      "--border-strong": "#cbd5e1",
+      "--dot": "rgba(0, 0, 0, 0.08)",
+      "--text-primary": "#0f172a",
+      "--text-secondary": "#334155",
+      "--text-muted": "#64748b",
+      "--primary": "#16a34a",
+      "--primary-hover": "#15803d",
+      "--primary-fg": "#ffffff",
+      "--accent": "#22c55e",
+      "--accent-hover": "#16a34a",
+      "--accent-dark": "#16a34a",
+      "--accent-soft": "rgba(22, 163, 74, 0.15)",
+      "--accent-text": "#22c55e",
+      "--on-accent": "#ffffff",
+      "--gradient-accent": "none",
+      "--gradient-accent-hover": "none",
+      "--gradient-glow": "none",
+      "--coral": "#f43f5e",
+      "--coral-strong": "#e11d48",
+      "--coral-soft": "rgba(244, 63, 94, 0.1)",
+      "--coral-text": "#e11d48",
+      "--on-coral": "#ffffff",
+      "--danger": "#ef4444",
+      "--danger-strong": "#dc2626",
+      "--danger-text": "#dc2626",
+      "--danger-soft": "rgba(239, 68, 68, 0.1)",
+      "--warning": "#f59e0b",
+      "--link": "#3b82f6",
+      "--link-hover": "#2563eb",
+      "--ring": "rgba(34, 197, 94, 0.45)",
+      "--post-color-red": "#b91c1c",
+      "--post-color-orange": "#c2410c",
+      "--post-color-yellow": "#a16207",
+      "--post-color-green": "#15803d",
+      "--post-color-blue": "#1d4ed8",
+      "--post-color-purple": "#7e22ce",
+      "--post-color-pink": "#be185d",
+      "--post-color-gray": "#475569",
+      "--post-color-mikan": "#b45309",
+      "--post-color-kimwaipu": "#047857",
+      "--post-rainbow": "linear-gradient(90deg, #dc2626, #ea580c, #ca8a04, #16a34a, #2563eb, #7c3aed, #db2777)",
+      "--radius-xs": "2px",
+      "--radius-sm": "4px",
+      "--radius-md": "6px",
+      "--radius-lg": "8px",
+      "--radius-xl": "12px",
+      "--radius-card": "8px",
+      "--radius-button": "6px",
+      "--radius-pill": "9999px",
+      "--shadow-xs": "0 1px 2px rgba(0, 0, 0, 0.05)",
+      "--shadow-sm": "0 1px 3px rgba(0, 0, 0, 0.08)",
+      "--shadow-md": "0 4px 16px rgba(0, 0, 0, 0.12)",
+      "--shadow-lg": "0 12px 32px rgba(0, 0, 0, 0.18)",
+      "--shadow-pop": "0 1px 4px rgba(0, 0, 0, 0.1)",
+      "--shadow-ring": "0 0 0 1px var(--accent)",
+      "--duration-fast": "100ms",
+      "--duration-base": "150ms",
+      "--duration-slow": "200ms",
+      "--duration-slower": "260ms",
+      "--ease-standard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "--ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--ease-in": "cubic-bezier(0.4, 0, 1, 1)",
+      "--ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "--ease-spring": "cubic-bezier(0.2, 1.2, 0.3, 1)",
+      "--stage-canvas": "#000000",
+      "--stage-canvas-soft": "#111111",
+      "--stage-fg": "#ffffff",
+      "--backdrop-ink": "rgba(15, 23, 42, 0.55)",
+      "--backdrop-ink-strong": "rgba(15, 23, 42, 0.72)",
+      "--on-danger": "#ffffff",
+      "--chrome-glass": "#0f172a",
+      "--chrome-line": "rgba(255, 255, 255, 0.16)",
+      "--chrome-fill": "rgba(255, 255, 255, 0.08)",
+      "--chrome-text": "#f8fafc",
+      "--bottom-nav-h": "0px",
+      "--top-bar-h": "0px"
+    },
+    "dark": {
+      "--bg-primary": "#000000",
+      "--bg-secondary": "#0a0a0a",
+      "--bg-tertiary": "#141414",
+      "--bg-input": "#0d0d0d",
+      "--bg-elevated": "#0d0d0d",
+      "--bg-hover": "rgba(255, 255, 255, 0.07)",
+      "--bg-active": "rgba(255, 255, 255, 0.12)",
+      "--surface-glass": "#0a0a0a",
+      "--border": "#262626",
+      "--border-strong": "#404040",
+      "--dot": "rgba(255, 255, 255, 0.08)",
+      "--text-primary": "#f5f5f5",
+      "--text-secondary": "#d4d4d4",
+      "--text-muted": "#a3a3a3",
+      "--primary": "#16a34a",
+      "--primary-hover": "#15803d",
+      "--primary-fg": "#ffffff",
+      "--accent": "#22c55e",
+      "--accent-hover": "#16a34a",
+      "--accent-dark": "#16a34a",
+      "--accent-soft": "rgba(22, 163, 74, 0.18)",
+      "--accent-text": "#22c55e",
+      "--on-accent": "#ffffff",
+      "--gradient-accent": "none",
+      "--gradient-accent-hover": "none",
+      "--gradient-glow": "none",
+      "--coral": "#fb7185",
+      "--coral-strong": "#fda4af",
+      "--coral-soft": "rgba(251, 113, 133, 0.16)",
+      "--coral-text": "#fda4af",
+      "--on-coral": "#881337",
+      "--danger": "#ef4444",
+      "--danger-strong": "#dc2626",
+      "--danger-text": "#f87171",
+      "--danger-soft": "rgba(239, 68, 68, 0.16)",
+      "--warning": "#fbbf24",
+      "--link": "#60a5fa",
+      "--link-hover": "#93c5fd",
+      "--ring": "rgba(34, 197, 94, 0.45)",
+      "--post-color-red": "#f87171",
+      "--post-color-orange": "#fb923c",
+      "--post-color-yellow": "#facc15",
+      "--post-color-green": "#4ade80",
+      "--post-color-blue": "#60a5fa",
+      "--post-color-purple": "#c084fc",
+      "--post-color-pink": "#f472b6",
+      "--post-color-gray": "#94a3b8",
+      "--post-color-mikan": "#f59e0b",
+      "--post-color-kimwaipu": "#6ee7b7",
+      "--post-rainbow": "linear-gradient(90deg, #f87171, #fb923c, #facc15, #4ade80, #60a5fa, #c084fc, #f472b6)",
+      "--shadow-xs": "0 1px 2px rgba(0, 0, 0, 0.35)",
+      "--shadow-sm": "0 1px 3px rgba(0, 0, 0, 0.4)",
+      "--shadow-md": "0 4px 16px rgba(0, 0, 0, 0.35)",
+      "--shadow-lg": "0 12px 32px rgba(0, 0, 0, 0.45)",
+      "--shadow-pop": "0 1px 4px rgba(0, 0, 0, 0.4)",
+      "--shadow-ring": "0 0 0 1px var(--accent)",
+      "--backdrop-ink": "rgba(0, 0, 0, 0.6)",
+      "--backdrop-ink-strong": "rgba(0, 0, 0, 0.78)"
+    }
+  },
+  "typography": {
+    "families": {
+      "sans": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "display": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace"
+    },
+    "tracking": {
+      "tight": "0",
+      "wide": "0"
+    },
+    "rules": [
+      "日本語を含む本文は sans。実効スタックは tokens の --font-sans（Noto Sans 先頭 + OS フォールバック）。",
+      "コード、ファイル名、数値メタ情報だけ mono。",
+      "本文は 15–16px、行間 1.6–1.7。rem で拡大し、px の新しい固定値を増やさない。",
+      "見出しは display スタック + palt 有効。"
+    ]
+  },
+  "space": {
+    "grid": "4px",
+    "scale": ["2px", "4px", "6px", "8px", "10px", "12px", "16px", "20px", "24px", "32px", "40px", "48px"],
+    "rules": [
+      "余白は 4px グリッドに乗せる。",
+      "カード内は 12–16px、セクション間は 24–32px を基本にする。",
+      "密な UI（タイムライン）と余白の多い UI（設定・法務ページ）で同じグリッドを使い、密度だけを変える。"
+    ]
+  },
+  "radius": {
+    "xs": "2px",
+    "sm": "4px",
+    "md": "6px",
+    "lg": "8px",
+    "xl": "12px",
+    "card": "8px",
+    "button": "6px",
+    "pill": "9999px",
+    "rules": [
+      "カードは --radius-card、ボタンは --radius-button、チップ・アバター・バッジは pill。",
+      "角丸は 8px 基調。13px 以上の大きな角丸を新しい面に使わない（モーダルは --radius-xl）。"
+    ]
+  },
+  "elevation": {
+    "scale": {
+      "xs": "0 1px 2px rgba(0, 0, 0, 0.05)",
+      "sm": "0 1px 3px rgba(0, 0, 0, 0.08)",
+      "md": "0 4px 16px rgba(0, 0, 0, 0.12)",
+      "lg": "0 12px 32px rgba(0, 0, 0, 0.18)",
+      "pop": "0 1px 4px rgba(0, 0, 0, 0.1)",
+      "ring": "0 0 0 1px var(--accent)"
+    },
+    "rules": [
+      "影は黒の alpha のみ。色付きの影・グローは禁止。",
+      "ポップオーバーとモーダルは md–lg、カードは原則影なし（罫線で分ける）。",
+      "ダークテーマでは影を濃くする（theme.css の dark 値を正とする）。"
+    ]
+  },
+  "motion": {
+    "duration": {
+      "fast": "100ms",
+      "base": "150ms",
+      "slow": "200ms",
+      "slower": "260ms"
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "out": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "in": "cubic-bezier(0.4, 0, 1, 1)",
+      "in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "spring": "cubic-bezier(0.2, 1.2, 0.3, 1)"
+    },
+    "rules": [
+      "transform と opacity だけをアニメーションする。",
+      "150–200ms を基本にし、ページ遷移でも 260ms を超えない。",
+      "prefers-reduced-motion: reduce を必ず尊重する（main.css のグローバルリセットに乗る）。",
+      "バウンドは「反応」（いいね・ポップ）に限り、レイアウト遷移には使わない。"
+    ]
+  },
+  "layout": {
+    "columns": {
+      "nav": "240px",
+      "feed": "600px",
+      "rail": "350px"
+    },
+    "container": {
+      "three-column": "1200px"
+    },
+    "breakpoints": {
+      "mobile": "480px",
+      "phablet": "640px",
+      "tablet": "768px",
+      "smallDesktop": "1024px",
+      "threeColumn": "1200px"
+    },
+    "rules": [
+      "デスクトップは 3 カラム（240 / 600 / 350）。",
+      "768px 以下は 1 カラム + 固定ボトムナビ。",
+      "メディアステージは常に暗いキャンバス（--stage-canvas）に置く。"
+    ]
+  },
+  "accessibility": {
+    "wcag": "AA",
+    "focus": {
+      "style": "2px solid var(--text-primary)",
+      "offset": "2px",
+      "rule": "キーボード操作では常に可視。マウス・タッチでは :focus-visible に従い出さない。"
+    },
+    "motion": "prefers-reduced-motion を尊重する。",
+    "contrast": {
+      "minimumText": 4.5,
+      "minimumLargeText": 3,
+      "minimumNonText": 3,
+      "requiredPairs": [
+        {
+          "theme": "light",
+          "foreground": "--text-primary",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--text-secondary",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--text-muted",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--link",
+          "background": "--bg-primary",
+          "min": 3,
+          "status": "known-gap",
+          "note": "青リンクは白地で 3.68:1。本文サイズのリンクは 4.5:1 に届いていない。将来 --link を #2563eb に寄せるまで悪化させない。"
+        },
+        {
+          "theme": "light",
+          "foreground": "--primary-fg",
+          "background": "--primary",
+          "min": 3,
+          "status": "known-gap",
+          "note": "白 on #16a34a は 3.30:1。小さいラベルは --accent + --on-accent (6.54:1) を使う。"
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-red",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-orange",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-yellow",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-green",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-blue",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-purple",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-pink",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-gray",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-mikan",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "light",
+          "foreground": "--post-color-kimwaipu",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--text-primary",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--text-secondary",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--text-muted",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--link",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--primary-fg",
+          "background": "--primary",
+          "min": 3,
+          "status": "known-gap",
+          "note": "白 on #16a34a は 3.30:1。ライトと同じ制約。"
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-red",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-orange",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-yellow",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-green",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-blue",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-purple",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-pink",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-gray",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-mikan",
+          "background": "--bg-primary",
+          "min": 4.5
+        },
+        {
+          "theme": "dark",
+          "foreground": "--post-color-kimwaipu",
+          "background": "--bg-primary",
+          "min": 4.5
+        }
+      ]
+    }
+  },
+  "enforcement": {
+    "package": "@flaxia/design-language",
+    "cli": "npx flaxia-design check",
+    "config": "design.config.json",
+    "baseline": "design/color-baseline.json（消費レポごと）",
+    "distribution": "vendor/flaxia-design-language-<version>.tgz（npm には公開しない）",
+    "outOfScope": [
+      "src/lib/computers/** と xp.css（レトロ OS スキン。意図的に別の視覚言語）",
+      "sandbox/ とパッケージ dist（投稿コンテンツ・生成物）",
+      "ゲーム内 UI（ゲーム作者のデザイン）"
+    ],
+    "rules": [
+      "design-language.json に無い色リテラルは、design.config.json の scan 範囲で新規に使えない。",
+      "baseline は消費レポごとの既存の技術的負債。増やさない。減らすときだけ update で再生成する。",
+      "tokens.light / tokens.dark は各レポの theme CSS と完全一致でなければならない。",
+      "mirror ブロック（例: src/app.css の --color-*）は同名トークンと一致しなければならない。",
+      "アクセシビリティのコントラスト下限を下回る変更はテストで落ちる。"
+    ]
+  }
+}
