@@ -27,7 +27,7 @@ cp ../flaxia-design-language/flaxia-design-language-1.0.0.tgz vendor/
 ```json
 {
   "devDependencies": {
-    "@flaxia/design-language": "file:vendor/flaxia-design-language-1.0.0.tgz"
+    "@flaxia/design-language": "file:vendor/flaxia-design-language-<version>.tgz"
   }
 }
 ```
