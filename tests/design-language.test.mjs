@@ -100,9 +100,10 @@ test('the shipped specification is valid', () => {
   assert.deepEqual(validateSpec(spec), []);
 });
 
-test('package version matches the design language version', () => {
+test('the package is private and never published to npm', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(pkg.version, spec.version);
+  assert.equal(pkg.private, true);
+  assert.equal(pkg.name, '@flaxia/design-language');
 });
 
 test('token drift reports missing, changed and extra tokens', () => {

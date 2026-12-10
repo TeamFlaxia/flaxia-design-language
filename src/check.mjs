@@ -277,7 +277,7 @@ export function writeBaseline(config, spec) {
     .filter((key) => !approved.has(key.slice(key.lastIndexOf('::') + 2)))
     .sort();
   const payload = {
-    note: `Raw colour literals that predate the Flaxia design language in ${relative(config.root, config.root) || '.'}. This list may only shrink. Regenerate only for a reviewed change: npx flaxia-design update`,
+    note: 'Raw colour literals that predate the Flaxia design language. This list may only shrink. Regenerate only for a reviewed change: npx flaxia-design update',
     colors: entries,
   };
   writeFileSync(config.baselinePath, `${JSON.stringify(payload, null, 2)}\n`);
