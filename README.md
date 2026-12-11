@@ -27,7 +27,7 @@ cp ../flaxia-design-language/flaxia-design-language-1.0.0.tgz vendor/
 ```json
 {
   "devDependencies": {
-    "@flaxia/design-language": "file:vendor/flaxia-design-language-1.0.0.tgz"
+    "@flaxia/design-language": "file:vendor/flaxia-design-language-<version>.tgz"
   }
 }
 ```
@@ -214,8 +214,9 @@ baseline のエントリが「仕様に載った」「もう使われない」�
 
 ## バージョニング
 
-`design-language.json` の `version` とパッケージの `version` は同期させる。
-セマンティックバージョンで:
+`design-language.json` の `version` は**言語仕様**、`package.json` の `version` は
+**配布物**のセマンティックバージョン。言語が変わらなければパッケージだけ patch を上げる。
+どちらもセマンティックバージョンで:
 
 - **patch**: コメント・ドキュメントのみ
 - **minor**: 意味を変えないトークン追加、AA の改善

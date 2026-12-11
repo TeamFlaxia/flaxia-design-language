@@ -100,9 +100,10 @@ test('the shipped specification is valid', () => {
   assert.deepEqual(validateSpec(spec), []);
 });
 
-test('package version matches the design language version', () => {
+test('the package is private and never published to npm', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(pkg.version, spec.version);
+  assert.equal(pkg.private, true);
+  assert.equal(pkg.name, '@flaxia/design-language');
 });
 
 test('token drift reports missing, changed and extra tokens', () => {
@@ -123,6 +124,23 @@ test('mirror blocks must repeat the design language values', () => {
   const issues = runMirrors(config, changed);
   assert.equal(issues.length, 1);
   assert.match(issues[0], /--color-bg-primary must equal --bg-primary/);
+});
+
+test('a mirror without a prefix compares raw token names', () => {
+  const dir = fixture({
+    'inline.css': ':root { --bg-primary: #ffffff; }\n',
+    'design.config.json': JSON.stringify({
+      baseline: 'baseline.json',
+      mirrors: [{ file: 'inline.css', selector: ':root', prefix: '' }],
+    }),
+    'baseline.json': JSON.stringify({ colors: [] }),
+  });
+  const config = loadConfig(join(dir, 'design.config.json'));
+  assert.deepEqual(runMirrors(config, miniSpec), []);
+  writeFileSync(join(dir, 'inline.css'), ':root { --bg-primary: #fefefe; }\n');
+  const issues = runMirrors(config, miniSpec);
+  assert.equal(issues.length, 1);
+  assert.match(issues[0], /--bg-primary must equal --bg-primary/);
 });
 
 test('the colour ratchet accepts baselined literals and rejects new ones', () => {

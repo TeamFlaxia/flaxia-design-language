@@ -205,7 +205,8 @@ export function runMirrors(config, spec) {
     const prefix = mirror.prefix ?? '';
     for (const [name, value] of Object.entries(parseProps(body))) {
       if (prefix && !name.startsWith(prefix)) continue;
-      const source = `--${name.slice(prefix.length)}`;
+      const remainder = name.slice(prefix.length);
+      const source = remainder.startsWith('--') ? remainder : `--${remainder}`;
       const expected = expectedTokens[source];
       if (!expected) issues.push(`${name} has no matching ${theme} token ${source}`);
       else if (value !== expected) issues.push(`${name} must equal ${source} (${expected}, found ${value})`);
@@ -277,7 +278,7 @@ export function writeBaseline(config, spec) {
     .filter((key) => !approved.has(key.slice(key.lastIndexOf('::') + 2)))
     .sort();
   const payload = {
-    note: `Raw colour literals that predate the Flaxia design language in ${relative(config.root, config.root) || '.'}. This list may only shrink. Regenerate only for a reviewed change: npx flaxia-design update`,
+    note: 'Raw colour literals that predate the Flaxia design language. This list may only shrink. Regenerate only for a reviewed change: npx flaxia-design update',
     colors: entries,
   };
   writeFileSync(config.baselinePath, `${JSON.stringify(payload, null, 2)}\n`);

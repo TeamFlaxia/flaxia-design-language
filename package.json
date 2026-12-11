@@ -1,6 +1,6 @@
 {
   "name": "@flaxia/design-language",
-  "version": "1.0.0",
+  "version": "1.0.4",
   "description": "Flaxia's design language: the colour contract, tokens and the checker every Flaxia repo runs.",
   "type": "module",
   "private": true,
