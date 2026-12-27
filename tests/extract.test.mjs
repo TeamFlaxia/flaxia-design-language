@@ -106,6 +106,42 @@ test('extractColorsForFile treats a non-colour string as nothing', () => {
   assert.deepEqual(result, { colors: [], unsupported: [] });
 });
 
+test('extractColorsForFile ignores HTML numeric character references in TS/JS strings', () => {
+  const source = `
+const chevron = 'color: &#8249;';
+const close = 'background: &#10005; border: none';
+const hexEntity = 'fill: &#x2039;';
+const real = 'color: #8249aa; background: #abc';
+const adjacent = 'color:&#8249; #123456';
+`;
+  const { colors } = extractColorsForFile(source, 'icons.ts');
+  assert.deepEqual(colors.sort(), ['#123456', '#8249aa', '#aabbcc']);
+  for (const leaked of ['#8249', '#10005', '#2039']) {
+    assert.ok(!colors.includes(leaked), `${leaked} must not be extracted`);
+  }
+});
+
+test('extractColorsForFile ignores numeric entities in HTML while keeping real colours', () => {
+  const source = '<p title="&#8249; &#10005; &#x2039;">#123456</p><div style="color: #abcdef;">&#8249;</div>';
+  assert.deepEqual(extractColorsForFile(source, 'page.html').colors, ['#123456', '#abcdef']);
+});
+
+test('extractColorsForFile ignores numeric entities in Svelte markup and styles', () => {
+  const source = `
+<div style="color: #123456; background-image: url(&#8249;)">&#10005; &#x2039;</div>
+<style>
+  .icon::before { content: "&#8249;"; color: #abcdef; }
+</style>
+`;
+  const { colors } = extractColorsForFile(source, 'Page.svelte');
+  assert.deepEqual(colors.sort(), ['#123456', '#abcdef']);
+});
+
+test('extractColorsForFile ignores numeric entities in CSS content strings', () => {
+  const source = '.icon::before { content: "&#8249;"; color: #123456; }';
+  assert.deepEqual(extractColorsForFile(source, 'icons.css').colors, ['#123456']);
+});
+
 test('extractColorsForFile falls back to CSS extraction for unknown extensions', () => {
   const result = extractColorsForFile('.x { color: #123456; }', 'notes.txt');
   assert.deepEqual(result.colors, ['#123456']);

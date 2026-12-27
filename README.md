@@ -7,6 +7,7 @@ Flaxia の UI のための、バージョン付きデザイン言語と検査パ
 
 - パッケージ: `@flaxia/design-language`
 - バージョン: 2.0.0
+- パッケージバージョン: 2.0.1
 - 配布: `vendor/*.tgz`（npm には公開しない）
 - 消費レポ: Flaxia 本体、flaxia-auth、今後の Flaxia 冠レポ
 
@@ -18,10 +19,10 @@ npm には公開しない。このレポで `npm pack` した tarball を消費�
 ```bash
 # flaxia-design-language
 npm pack
-# -> flaxia-design-language-2.0.0.tgz
+# -> flaxia-design-language-2.0.1.tgz
 
 # 消費レポ
-cp ../flaxia-design-language/flaxia-design-language-2.0.0.tgz vendor/
+cp ../flaxia-design-language/flaxia-design-language-2.0.1.tgz vendor/
 ```
 
 ```json
@@ -75,6 +76,7 @@ cp ../flaxia-design-language/flaxia-design-language-2.0.0.tgz vendor/
 - 未知の拡張子: CSS と同じ抽出にフォールバックする。
 
 この抽出器は依存を持たない小さな実装で、Flaxia が使う構文だけを理解する。
+HTML の数値文字参照（`&#8249;` / `&#x2039;` など）は色として扱わず、抽出前に除去する。
 `hsl()` / `oklch()` / `lab()` / `lch()` / `color()` / `color-mix()` は
 非対応色関数として報告する。
 

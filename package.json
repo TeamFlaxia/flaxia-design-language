@@ -1,6 +1,6 @@
 {
   "name": "@flaxia/design-language",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Flaxia's design language: the canonical spec, colour checker and agent skills every Flaxia repo uses.",
   "type": "module",
   "private": true,

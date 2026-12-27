@@ -8,6 +8,10 @@
 import { extractColors, extractUnsupportedColorFunctions } from './index.mjs';
 
 const HTML_COMMENT = /<!--[\s\S]*?-->/g;
+// Decimal (`&#8249;`) and hex (`&#x2039;`) numeric character references look
+// like hex colour literals once the leading `&` is ignored, so they are
+// removed before any source text is scanned for colours.
+const NUMERIC_CHARACTER_REFERENCE = /&#(?:\d+|[xX][0-9a-fA-F]+);/g;
 const STYLE_BLOCK = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
 const SCRIPT_BLOCK = /<script\b[^>]*>[\s\S]*?<\/script>/gi;
 const QUOTED_ATTRIBUTE = (name) => new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'gi');
@@ -21,7 +25,8 @@ export const JS_CSS_CONTEXT =
 
 function extractFromRegions(regions) {
   if (regions.length === 0) return { colors: [], unsupported: [] };
-  const combined = regions.join('\n');
+  // Replace entities with a space so surrounding markup still separates words.
+  const combined = regions.join('\n').replace(NUMERIC_CHARACTER_REFERENCE, ' ');
   return {
     colors: extractColors(combined),
     unsupported: extractUnsupportedColorFunctions(combined),
