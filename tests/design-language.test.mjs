@@ -81,6 +81,9 @@ test('extractColors ignores comments and reads gradient stops', () => {
 
 test('extractUnsupportedColorFunctions reports non-sRGB syntax', () => {
   assert.deepEqual(extractUnsupportedColorFunctions('.a { color: oklch(0.5 0.1 20); }'), ['oklch(0.5 0.1 20)']);
+  assert.deepEqual(extractUnsupportedColorFunctions('.a { color: color-mix(in srgb, #fff 50%, #000); }'), [
+    'color-mix(in srgb, #fff 50%, #000)',
+  ]);
   assert.deepEqual(extractUnsupportedColorFunctions('.a { color: #fff; }'), []);
 });
 

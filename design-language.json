@@ -1,9 +1,9 @@
 {
   "id": "flaxia-design-language",
   "name": "Flaxia Design Language",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "canonical",
-  "updated": "2026-12-10",
+  "updated": "2026-12-27",
   "summary": "Flaxia の UI は「静かな工芸 (quiet craft)」を原則とする。ニュートラルなキャンバスに 1px の罫線、控えめな影、そして署名色としての緑。色は装飾ではなく意味を運ぶ。",
   "principles": [
     {
@@ -184,8 +184,8 @@
   },
   "tokens": {
     "light": {
-      "--font-sans": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
-      "--font-display": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "--font-sans": "\"Noto Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "--font-display": "\"Noto Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
       "--font-mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace",
       "--tracking-tight": "0",
       "--tracking-wide": "0",
@@ -273,7 +273,10 @@
       "--chrome-fill": "rgba(255, 255, 255, 0.08)",
       "--chrome-text": "#f8fafc",
       "--bottom-nav-h": "0px",
-      "--top-bar-h": "0px"
+      "--top-bar-h": "0px",
+      "--nav-width": "240px",
+      "--nav-width-min": "200px",
+      "--nav-width-max": "350px"
     },
     "dark": {
       "--bg-primary": "#000000",
@@ -338,8 +341,8 @@
   },
   "typography": {
     "families": {
-      "sans": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
-      "display": "\"Noto Sans\", monospace, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "sans": "\"Noto Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "display": "\"Noto Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
       "mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace"
     },
     "tracking": {
@@ -414,7 +417,11 @@
   },
   "layout": {
     "columns": {
-      "nav": "240px",
+      "nav": {
+        "default": "240px",
+        "min": "200px",
+        "max": "350px"
+      },
       "feed": "600px",
       "rail": "350px"
     },
@@ -429,7 +436,8 @@
       "threeColumn": "1200px"
     },
     "rules": [
-      "デスクトップは 3 カラム（240 / 600 / 350）。",
+      "デスクトップは 3 カラム（ナビ 200–350px・既定 240px / フィード 600px / レール 350px）。",
+      "左ナビは最小 200px・最大 350px の範囲でリサイズでき、既定幅は 240px（--nav-width）。",
       "768px 以下は 1 カラム + 固定ボトムナビ。",
       "メディアステージは常に暗いキャンバス（--stage-canvas）に置く。"
     ]

@@ -3,13 +3,12 @@
 // A consumer repo supplies design.config.json; this module compares its CSS
 // token blocks, Tailwind mirror and raw colour literals against the Flaxia
 // design language. Nothing here is specific to one app.
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { loadConfig } from './config.mjs';
+import { extractColorsForFile } from './extract.mjs';
 import {
   approvedColors,
-  extractColors,
-  extractUnsupportedColorFunctions,
   loadSpec,
   normalizeColor,
   parseProps,
@@ -144,7 +143,10 @@ export function expandPattern(pattern) {
   if (!hasMagic(normalized)) return [pattern];
   const segments = normalized.split('/');
   const firstMagic = segments.findIndex((segment) => hasMagic(segment));
-  const base = segments.slice(0, firstMagic).join('/') || '/';
+  const isAbsolute = normalized.startsWith('/');
+  // A leading wildcard (for example `*.svelte`) has no directory prefix: scan
+  // from the CWD for relative patterns, and from `/` only for absolute ones.
+  const base = segments.slice(0, firstMagic).join('/') || (isAbsolute ? '/' : '.');
   const regex = globToRegExp(normalized);
   const files = [];
   walkAll(base, (file) => {
@@ -228,11 +230,12 @@ function collectFileColors(config) {
   for (const file of files) {
     const rel = relative(config.root, file).replaceAll('\\', '/');
     const source = readFileSync(file, 'utf8');
-    for (const color of extractColors(source)) {
+    const extracted = extractColorsForFile(source, file);
+    for (const color of extracted.colors) {
       const key = `${rel}::${color}`;
       found.set(key, (found.get(key) ?? 0) + 1);
     }
-    for (const color of extractUnsupportedColorFunctions(source)) unsupported.push({ file: rel, color });
+    for (const color of extracted.unsupported) unsupported.push({ file: rel, color });
   }
   return { found, unsupported, fileCount: files.length };
 }
@@ -272,17 +275,44 @@ export function runColorCheck(config, spec) {
   };
 }
 
-export function writeBaseline(config, spec) {
+export function writeBaseline(config, spec, { force = false } = {}) {
   const approved = approvedColors(spec);
   const entries = [...collectFileColors(config).found.keys()]
     .filter((key) => !approved.has(key.slice(key.lastIndexOf('::') + 2)))
     .sort();
+  const existing = loadBaseline(config.baselinePath);
+  const additions = entries.filter((key) => !existing.has(key));
+  if (additions.length > 0 && !force) {
+    const sample = additions.slice(0, 10).map((key) => `  - ${key}`);
+    const more = additions.length > 10 ? `\n  ... and ${additions.length - 10} more` : '';
+    const error = new Error(
+      `refusing to grow the colour baseline by ${additions.length} entr${additions.length === 1 ? 'y' : 'ies'}:\n` +
+        `${sample.join('\n')}${more}\n` +
+        'Add the colour to design-language.json (or use a token) instead. ' +
+        'Re-run with --force only for an explicitly reviewed change.',
+    );
+    error.code = 'BASELINE_GROWTH';
+    error.newEntries = additions;
+    throw error;
+  }
   const payload = {
     note: 'Raw colour literals that predate the Flaxia design language. This list may only shrink. Regenerate only for a reviewed change: npx flaxia-design update',
     colors: entries,
   };
+  mkdirSync(dirname(config.baselinePath), { recursive: true });
   writeFileSync(config.baselinePath, `${JSON.stringify(payload, null, 2)}\n`);
   return entries.length;
+}
+
+/** True when a check result should fail the CLI, honouring `--strict`. */
+export function checkFailed(result, { strict = false } = {}) {
+  const failed =
+    result.structure.length +
+    result.drift.length +
+    result.mirrors.length +
+    result.colors.violations.length +
+    result.colors.unsupported.length;
+  return failed > 0 || (strict && result.colors.stale.length > 0);
 }
 
 /** Run every check for one consumer configuration. */

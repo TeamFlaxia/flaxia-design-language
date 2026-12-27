@@ -69,12 +69,16 @@ export function extractColors(source) {
 
 /**
  * Colour syntax the design language does not allow. HEX and rgb()/rgba() only:
- * hsl(), oklch(), lab() and color() would bypass the palette review.
+ * hsl(), oklch(), lab(), color() and component-level color-mix() would bypass
+ * the palette review.
  */
 export function extractUnsupportedColorFunctions(source) {
   const clean = stripComments(source);
   const unsupported = [];
-  for (const match of clean.matchAll(/\b(hsla?|oklch|oklab|lab|lch|color)\([^()]*\)/gi)) {
+  // Allow one level of nested parentheses so color-mix(in srgb, rgb(0 0 0 / 50%), #fff)
+  // is still reported as a single unsupported expression.
+  const pattern = /\b(color-mix|hsla?|oklch|oklab|lab|lch|color)\(((?:[^()]|\([^()]*\))*)\)/gi;
+  for (const match of clean.matchAll(pattern)) {
     unsupported.push(match[0].replace(/\s+/g, ' ').trim());
   }
   return unsupported;
